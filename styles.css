@@ -34,3 +34,42 @@
   .closing{padding:65px 7vw}
   .footer-bottom{font-size:8px}
 }
+
+
+/* Portfolio refinement: compact hero and clear current-page navigation. */
+.nav a.active{color:var(--cyan);position:relative}
+.nav a.active:not(.nav-contact)::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:var(--cyan);border-radius:2px}
+.nav .nav-contact.active{border-color:var(--cyan);background:#72d8e812;color:var(--cyan)}
+.page-location{display:flex;gap:9px;align-items:center;margin-bottom:18px;font:9px 'DM Mono',monospace;letter-spacing:.14em;color:#73869d}
+.page-location b{font-weight:500;color:var(--cyan)}
+.inner-hero{padding-top:72px}
+.content{padding-top:34px}
+.content-card{height:100%}
+.landing{min-height:clamp(620px,calc(100svh - 78px),790px);padding-top:44px;padding-bottom:58px;grid-template-columns:1.08fr .92fr}
+.portrait-wrap{height:470px}
+.portrait-frame{height:410px;width:min(350px,78%)}
+.portrait-index{font-size:9px}
+@media(max-width:1024px){
+.landing{min-height:clamp(620px,calc(100svh - 68px),760px);padding:42px 6vw 58px;grid-template-columns:1fr .82fr;gap:18px}
+.landing-copy{max-width:570px}h1{font-size:clamp(48px,6.4vw,72px)}.intro{font-size:15px}
+.portrait-wrap{height:390px}.portrait-frame{height:350px;width:min(290px,82%)}
+.orbit-a{right:-2%}.orbit-b{left:-2%}
+.showcase{padding-top:78px;padding-bottom:82px}.inner-hero{padding-top:60px}
+}
+@media(max-width:760px){
+.site-header{height:68px}.nav{top:68px}
+.landing{min-height:auto;display:grid;grid-template-columns:1fr;gap:6px;padding:54px 7vw 58px}
+.landing-copy{max-width:none}h1{font-size:clamp(48px,11vw,66px);margin:14px 0 18px}
+.kicker{margin-top:25px}.intro{max-width:560px}.hero-links{margin:24px 0 28px}
+.portrait-wrap{height:330px;margin-top:8px}.portrait-frame{height:300px;width:220px}
+.portrait-index{bottom:0;right:8%}.scroll-cue{bottom:15px}
+.showcase-heading h2{font-size:clamp(34px,8vw,46px)}
+.inner-hero{padding:58px 7vw 38px}.inner-hero h1{font-size:clamp(42px,9vw,62px)}
+.content{padding:28px 7vw 65px}.content-grid{grid-template-columns:1fr}
+.site-footer{padding:28px 7vw 18px}
+}
+@media(max-width:420px){
+.hero-links{gap:14px}.btn{padding:12px 15px}.quiet-link{font-size:12px}
+.portrait-wrap{height:300px}.portrait-frame{height:270px;width:200px}
+.footer-top{grid-template-columns:1fr}.footer-social{gap:16px}
+}
