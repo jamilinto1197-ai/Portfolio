@@ -1,1 +1,57 @@
-const nav=document.querySelector('.nav');document.querySelector('.menu-toggle')?.addEventListener('click',()=>nav.classList.toggle('open'));nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));document.getElementById('year').textContent=new Date().getFullYear();const slides=[...document.querySelectorAll('.slide')];let active=0;const urls=['about.html','projects.html','experience.html','contact.html'];const names=['About me','Selected work','Experience','Contact'];function render(){slides.forEach((s,i)=>{const pos=(i-active+slides.length)%slides.length;s.classList.remove('slide-left','slide-center','slide-right','hidden');s.classList.add(pos===0?'slide-center':pos===1?'slide-right':pos===slides.length-1?'slide-left':'hidden')});document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===active));}function move(n){active=(active+n+4)%4; if(active===3){slides.forEach(s=>s.classList.add('hidden'));}else render();}document.getElementById('next')?.addEventListener('click',()=>move(1));document.getElementById('prev')?.addEventListener('click',()=>move(-1));document.querySelectorAll('.dot').forEach(d=>d.addEventListener('click',()=>{active=Number(d.dataset.slide);if(active===3){location.href='contact.html';return;}render()}));if(slides.length){slides.forEach((s,i)=>s.addEventListener('click',e=>{if((i-active+4)%4!==0){e.preventDefault();active=i;render()}}));render();}
+(() => {
+  const nav = document.querySelector('.nav');
+  const menu = document.querySelector('.menu-toggle');
+  menu?.addEventListener('click', () => {
+    const opened = nav?.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(Boolean(opened)));
+  });
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('.dot')];
+  if (!stage || slides.length === 0) return;
+
+  let active = 0;
+  const render = () => {
+    slides.forEach((slide, index) => {
+      const offset = (index - active + slides.length) % slides.length;
+      slide.classList.remove('slide-left', 'slide-center', 'slide-right', 'hidden');
+      slide.classList.add(
+        offset === 0 ? 'slide-center' :
+        offset === 1 ? 'slide-right' :
+        offset === slides.length - 1 ? 'slide-left' : 'hidden'
+      );
+      slide.setAttribute('aria-hidden', String(offset !== 0));
+      if (offset !== 0) slide.setAttribute('tabindex', '-1');
+      else slide.removeAttribute('tabindex');
+    });
+    dots.forEach((dot, index) => {
+      dot.classList.toggle('active', index === active);
+      dot.setAttribute('aria-pressed', String(index === active));
+    });
+  };
+  const go = index => {
+    active = (index + slides.length) % slides.length;
+    render();
+  };
+  document.getElementById('next')?.addEventListener('click', () => go(active + 1));
+  document.getElementById('prev')?.addEventListener('click', () => go(active - 1));
+  dots.forEach((dot, index) => dot.addEventListener('click', () => go(index)));
+  slides.forEach((slide, index) => slide.addEventListener('click', event => {
+    if (index !== active) {
+      event.preventDefault();
+      go(index);
+    }
+  }));
+
+  let touchStartX = 0;
+  stage.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, {passive:true});
+  stage.addEventListener('touchend', event => {
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 45) go(active + (delta < 0 ? 1 : -1));
+  }, {passive:true});
+  render();
+})();
