@@ -118,3 +118,60 @@
  .section-card{min-height:195px;padding:14px 11px}
  .section-title{font-size:16px}.section-desc{font-size:10px}
 }
+
+
+/* Portfolio refresh — clearer hierarchy, readable case studies, accessible navigation */
+:root{--bg:#080d16;--panel:#101b29;--text:#eef4fb;--muted:#a6b4c6;--line:#2a3b50;--cyan:#79dcec;--gold:#d8bd8b}
+body{line-height:1.7}
+.site-header{height:72px}
+.nav a{padding:8px 0}
+.nav a.active{color:var(--cyan)}
+.nav a.active:not(.nav-contact){box-shadow:inset 0 -2px var(--cyan)}
+.nav-contact{padding:9px 14px!important}
+.landing{min-height:690px;min-height:min(820px,calc(100svh - 72px));padding-top:70px;padding-bottom:82px}
+.landing h1{max-width:720px;font-size:clamp(58px,7.2vw,96px);letter-spacing:-.07em}
+.landing .intro{font-size:clamp(16px,1.5vw,19px);line-height:1.75}
+.portrait-wrap{height:520px}
+.portrait-frame{width:min(360px,82%);height:450px}
+.portfolio-nav{padding:92px 8vw 105px;background:#0b121e;border-block:1px solid #ffffff10}
+.portfolio-heading{max-width:1100px;margin:0 auto 34px}
+.portfolio-heading h2{font-size:clamp(38px,5vw,58px);letter-spacing:-.055em;margin:8px 0}
+.portfolio-heading>p:last-child{color:var(--muted);max-width:600px}
+.section-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.section-card{min-height:230px;padding:23px 20px;background:linear-gradient(145deg,#142338,#0e1928);border:1px solid #2b4055;border-radius:9px;display:flex;flex-direction:column;transition:.25s}
+.section-card:hover{transform:translateY(-5px);border-color:#79dcec88;box-shadow:0 18px 45px #0004}
+.section-number{font:10px 'DM Mono';color:#7890a8}
+.section-icon{font-size:27px;color:var(--cyan);margin:18px 0 8px}
+.section-title{font-size:20px;font-weight:800}
+.section-desc{font-size:12px;line-height:1.6;color:var(--muted);margin:8px 0 18px}
+.section-link{font:10px 'DM Mono';color:var(--cyan);margin-top:auto}
+.inner-hero{padding-top:82px;padding-bottom:55px}
+.inner-hero h1{letter-spacing:-.065em}
+.content{max-width:1200px;padding-top:35px}
+.content-grid{gap:16px}
+.content-card{border-radius:10px;padding:26px;background:linear-gradient(145deg,#121f30,#0e1825)}
+.content-card h2{font-size:22px;letter-spacing:-.025em}
+.content-card h3{font-size:15px;color:#d6e1ee}
+.content-card p,.content-card li{line-height:1.8}
+.tag{margin:3px 4px 3px 0}
+.case-study{grid-column:1/-1}
+.case-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.case-meta span{font:9px 'DM Mono';letter-spacing:.08em;color:#9fb5c9;border:1px solid #344a60;border-radius:4px;padding:5px 8px}
+.case-study h2{font-size:clamp(22px,3vw,30px)}
+.case-study h3{margin:20px 0 6px;color:var(--cyan);font-size:13px;text-transform:uppercase;letter-spacing:.09em}
+.case-study ul{padding-left:20px}
+.callout{border-left:2px solid var(--cyan);padding:12px 16px;background:#79dcec0b;color:#c8d7e7;margin:18px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.metric{padding:17px;border:1px solid var(--line);border-radius:8px;background:#0b1522}
+.metric strong{display:block;font-size:25px;color:var(--cyan);letter-spacing:-.04em}
+.metric span{font-size:11px;color:var(--muted)}
+.page-location{font:10px 'DM Mono';letter-spacing:.12em;color:#8fa2b8;margin-bottom:14px}
+.page-location b{color:var(--cyan);font-weight:500}
+.article-card{padding:30px;border:1px solid var(--line);background:var(--panel);border-radius:10px;margin-bottom:16px}
+.article-card h2{font-size:clamp(23px,3vw,32px);margin:4px 0 12px}
+.article-card h3{font-size:14px;color:var(--cyan);margin:24px 0 6px}
+.article-card p,.article-card li{color:var(--muted);font-size:14px;line-height:1.85}
+.article-card .eyebrow{font:10px 'DM Mono';color:var(--cyan)}
+.site-footer{padding-top:32px}
+@media(max-width:900px){.section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.landing{min-height:auto}.portrait-wrap{height:440px}}
+@media(max-width:600px){.site-header{height:66px}.nav{top:66px}.landing{padding:58px 7vw 66px;grid-template-columns:1fr}.landing h1{font-size:clamp(49px,13vw,68px)}.portrait-wrap{height:370px;margin-top:18px}.portrait-frame{height:340px;width:260px}.portfolio-nav{padding:65px 6vw}.section-grid{grid-template-columns:1fr 1fr;gap:10px}.section-card{min-height:210px;padding:16px 13px}.section-title{font-size:17px}.section-desc{font-size:11px}.inner-hero{padding:62px 7vw 38px}.content{padding:28px 6vw 70px}.content-card{padding:21px}.metrics{grid-template-columns:1fr}.case-study{grid-column:auto}.article-card{padding:22px}.footer-top{gap:14px}}
