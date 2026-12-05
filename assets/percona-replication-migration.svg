@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Percona Server 5.7 replication topology migration</title>
+  <desc id="desc">Conceptual architecture and migration workflow showing a traditional one-way master to replica topology changing to a two-way master-master replication topology, followed by verification and operational monitoring. Exact historical implementation details are not available.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a2a"/><stop offset="1" stop-color="#17263a"/></linearGradient>
+    <linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#203b58"/><stop offset="1" stop-color="#182b43"/></linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#65d6c4"/></marker>
+    <marker id="arrowMuted" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#9bb0c7"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#edf4fb}
+      .eyebrow{font-size:17px;letter-spacing:3px;fill:#78d9cb;font-weight:700}
+      .heading{font-size:30px;font-weight:750}
+      .sub{font-size:18px;fill:#b8c8d9}
+      .nodeTitle{font-size:23px;font-weight:750}
+      .nodeSub{font-size:16px;fill:#c2d1df}
+      .small{font-size:15px;fill:#aebfd1}
+      .stepTitle{font-size:18px;font-weight:700}
+      .stepText{font-size:15px;fill:#c2d1df}
+      .panel{fill:#142338;stroke:#304963;stroke-width:2}
+      .node{fill:url(#node);stroke:#4e718f;stroke-width:2}
+      .step{fill:#1b3048;stroke:#3b5a77;stroke-width:1.5}
+      .accent{fill:#78d9cb}
+      .warn{fill:#f2c477}
+      .line{stroke:#65d6c4;stroke-width:4;fill:none;marker-end:url(#arrow)}
+      .mutedLine{stroke:#9bb0c7;stroke-width:3;fill:none;marker-end:url(#arrowMuted)}
+    </style>
+  </defs>
+  <rect width="1440" height="1040" rx="28" fill="url(#bg)"/>
+  <text x="72" y="76" class="eyebrow">DATABASE MIGRATION · PREVIOUS ROLE</text>
+  <text x="72" y="126" class="heading" style="font-size:42px">Percona Server 5.7 replication migration</text>
+  <text x="72" y="164" class="sub">Traditional master–slave topology → master–master replication topology</text>
+
+  <rect x="72" y="205" width="1296" height="260" rx="20" class="panel"/>
+  <text x="108" y="250" class="eyebrow">01 / BEFORE</text>
+  <text x="108" y="290" class="heading">One-way replication</text>
+  <rect x="180" y="326" width="390" height="102" rx="16" class="node"/>
+  <text x="375" y="367" text-anchor="middle" class="nodeTitle">Percona node A</text>
+  <text x="375" y="397" text-anchor="middle" class="nodeSub">Master</text>
+  <rect x="870" y="326" width="390" height="102" rx="16" class="node"/>
+  <text x="1065" y="367" text-anchor="middle" class="nodeTitle">Percona node B</text>
+  <text x="1065" y="397" text-anchor="middle" class="nodeSub">Slave / replica</text>
+  <path d="M585 376 H850" class="mutedLine"/>
+  <text x="718" y="354" text-anchor="middle" class="small">Replication A → B</text>
+  <text x="720" y="449" text-anchor="middle" class="small">Single-direction replication in the original topology</text>
+
+  <path d="M720 477 V520" class="line"/>
+  <text x="750" y="507" class="small">Topology transition</text>
+
+  <rect x="72" y="535" width="1296" height="260" rx="20" class="panel"/>
+  <text x="108" y="580" class="eyebrow">02 / AFTER</text>
+  <text x="108" y="620" class="heading">Two-way master–master replication</text>
+  <rect x="180" y="658" width="390" height="102" rx="16" class="node"/>
+  <text x="375" y="699" text-anchor="middle" class="nodeTitle">Percona node A</text>
+  <text x="375" y="729" text-anchor="middle" class="nodeSub">Master</text>
+  <rect x="870" y="658" width="390" height="102" rx="16" class="node"/>
+  <text x="1065" y="699" text-anchor="middle" class="nodeTitle">Percona node B</text>
+  <text x="1065" y="729" text-anchor="middle" class="nodeSub">Master</text>
+  <path d="M585 682 H850" class="line"/>
+  <path d="M850 737 H585" class="line"/>
+  <text x="718" y="662" text-anchor="middle" class="small">Replication A → B</text>
+  <text x="718" y="781" text-anchor="middle" class="small">Replication B → A</text>
+
+  <rect x="72" y="825" width="1296" height="150" rx="20" class="panel"/>
+  <text x="108" y="868" class="eyebrow">03 / MIGRATION WORKFLOW MODEL</text>
+  <g>
+    <rect x="108" y="892" width="218" height="58" rx="12" class="step"/>
+    <text x="217" y="916" text-anchor="middle" class="stepTitle">Assess</text>
+    <text x="217" y="937" text-anchor="middle" class="stepText">Baseline topology</text>
+    <path d="M332 921 H360" class="mutedLine"/>
+    <rect x="370" y="892" width="218" height="58" rx="12" class="step"/>
+    <text x="479" y="916" text-anchor="middle" class="stepTitle">Prepare</text>
+    <text x="479" y="937" text-anchor="middle" class="stepText">Plan topology change</text>
+    <path d="M594 921 H622" class="mutedLine"/>
+    <rect x="632" y="892" width="218" height="58" rx="12" class="step"/>
+    <text x="741" y="916" text-anchor="middle" class="stepTitle">Configure</text>
+    <text x="741" y="937" text-anchor="middle" class="stepText">Establish both directions</text>
+    <path d="M856 921 H884" class="mutedLine"/>
+    <rect x="894" y="892" width="218" height="58" rx="12" class="step"/>
+    <text x="1003" y="916" text-anchor="middle" class="stepTitle">Verify</text>
+    <text x="1003" y="937" text-anchor="middle" class="stepText">Replication + data checks</text>
+    <path d="M1118 921 H1146" class="mutedLine"/>
+    <rect x="1156" y="892" width="176" height="58" rx="12" class="step"/>
+    <text x="1244" y="916" text-anchor="middle" class="stepTitle">Operate</text>
+    <text x="1244" y="937" text-anchor="middle" class="stepText">Monitor both nodes</text>
+  </g>
+  <text x="72" y="1008" class="small">Conceptual reconstruction from the confirmed session description. Exact historical steps, replication settings, write policy, cutover and validation results were not recovered.</text>
+</svg>
