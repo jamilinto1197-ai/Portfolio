@@ -9,7 +9,7 @@ https://jamilinto1197-ai.github.io/Portfolio/
 ## Sections
 
 - About — background, working principles and technical focus.
-- Projects — selected professional and personal engineering work.
+- Projects — selected professional engineering work.
 - Case studies — problem statements, constraints, design choices, evidence and status.
 - Experience — professional history and education.
 - Insights — practical writing about AI-assisted DBA work and team knowledge sharing.
