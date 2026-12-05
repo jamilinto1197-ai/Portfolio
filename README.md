@@ -1,6 +1,6 @@
 # Jamil Into — Personal Portfolio
 
-A responsive, evidence-led professional portfolio built with semantic HTML, CSS and vanilla JavaScript.
+A responsive, evidence-led professional portfolio built with semantic HTML, CSS and vanilla JavaScript. Updated December 2026.
 
 ## Live website
 
