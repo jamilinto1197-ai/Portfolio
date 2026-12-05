@@ -1,88 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc">
-  <title id="title">Percona Server 5.7 replication topology migration</title>
-  <desc id="desc">Conceptual architecture and migration workflow showing a traditional one-way master to replica topology changing to a two-way master-master replication topology, followed by verification and operational monitoring. Exact historical implementation details are not available.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a2a"/><stop offset="1" stop-color="#17263a"/></linearGradient>
-    <linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#203b58"/><stop offset="1" stop-color="#182b43"/></linearGradient>
-    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#65d6c4"/></marker>
-    <marker id="arrowMuted" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#9bb0c7"/></marker>
-    <style>
-      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#edf4fb}
-      .eyebrow{font-size:17px;letter-spacing:3px;fill:#78d9cb;font-weight:700}
-      .heading{font-size:30px;font-weight:750}
-      .sub{font-size:18px;fill:#b8c8d9}
-      .nodeTitle{font-size:23px;font-weight:750}
-      .nodeSub{font-size:16px;fill:#c2d1df}
-      .small{font-size:15px;fill:#aebfd1}
-      .stepTitle{font-size:18px;font-weight:700}
-      .stepText{font-size:15px;fill:#c2d1df}
-      .panel{fill:#142338;stroke:#304963;stroke-width:2}
-      .node{fill:url(#node);stroke:#4e718f;stroke-width:2}
-      .step{fill:#1b3048;stroke:#3b5a77;stroke-width:1.5}
-      .accent{fill:#78d9cb}
-      .warn{fill:#f2c477}
-      .line{stroke:#65d6c4;stroke-width:4;fill:none;marker-end:url(#arrow)}
-      .mutedLine{stroke:#9bb0c7;stroke-width:3;fill:none;marker-end:url(#arrowMuted)}
-    </style>
-  </defs>
-  <rect width="1440" height="1040" rx="28" fill="url(#bg)"/>
-  <text x="72" y="76" class="eyebrow">DATABASE MIGRATION · PREVIOUS ROLE</text>
-  <text x="72" y="126" class="heading" style="font-size:42px">Percona Server 5.7 replication migration</text>
-  <text x="72" y="164" class="sub">Traditional master–slave topology → master–master replication topology</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+<title id="title">Percona MySQL 5.7 replication recovery using an EC2 image-based server copy</title>
+<desc id="desc">The existing live Percona server on AWS EC2 is imaged. A new EC2 instance is launched from that image, reconfigured, and connected back to the existing live server to restore a compatible replication relationship. This is followed by replication validation and the wider master-slave to master-master topology work.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1422"/><stop offset="1" stop-color="#172b40"/></linearGradient>
+ <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c3852"/><stop offset="1" stop-color="#14283e"/></linearGradient>
+ <marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#62dbc5"/></marker>
+ <marker id="arr2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#f2c477"/></marker>
+ <style>
+ text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#eef5fb}
+ .ey{font-size:18px;font-weight:700;letter-spacing:3px;fill:#70dfca}
+ .h{font-size:39px;font-weight:800}.sub{font-size:21px;fill:#b8cadb}
+ .panel{fill:#101f31;stroke:#34516c;stroke-width:2}
+ .node{fill:url(#card);stroke:#537b99;stroke-width:2}
+ .nt{font-size:24px;font-weight:750}.ns{font-size:17px;fill:#c2d2df}
+ .small{font-size:16px;fill:#aebfd0}.tag{font-size:16px;font-weight:700;fill:#70dfca}
+ .line{stroke:#62dbc5;stroke-width:4;fill:none;marker-end:url(#arr)}
+ .dash{stroke:#f2c477;stroke-width:3;stroke-dasharray:9 8;fill:none;marker-end:url(#arr2)}
+ .step{fill:#1a3047;stroke:#3b5d78;stroke-width:1.5}.st{font-size:19px;font-weight:750}.ss{font-size:15px;fill:#c0d0dd}
+ </style>
+</defs>
+<rect width="1600" height="1200" rx="26" fill="url(#bg)"/>
+<text x="76" y="78" class="ey">AWS EC2 · PERCONA SERVER 5.7 · REPLICATION RECOVERY</text>
+<text x="76" y="137" class="h">Recover by cloning the known server state</text>
+<text x="76" y="177" class="sub">Image the existing EC2 host → launch a copy → reconfigure → reconnect to the live server</text>
 
-  <rect x="72" y="205" width="1296" height="260" rx="20" class="panel"/>
-  <text x="108" y="250" class="eyebrow">01 / BEFORE</text>
-  <text x="108" y="290" class="heading">One-way replication</text>
-  <rect x="180" y="326" width="390" height="102" rx="16" class="node"/>
-  <text x="375" y="367" text-anchor="middle" class="nodeTitle">Percona node A</text>
-  <text x="375" y="397" text-anchor="middle" class="nodeSub">Master</text>
-  <rect x="870" y="326" width="390" height="102" rx="16" class="node"/>
-  <text x="1065" y="367" text-anchor="middle" class="nodeTitle">Percona node B</text>
-  <text x="1065" y="397" text-anchor="middle" class="nodeSub">Slave / replica</text>
-  <path d="M585 376 H850" class="mutedLine"/>
-  <text x="718" y="354" text-anchor="middle" class="small">Replication A → B</text>
-  <text x="720" y="449" text-anchor="middle" class="small">Single-direction replication in the original topology</text>
+<rect x="76" y="220" width="1448" height="450" rx="22" class="panel"/>
+<text x="112" y="267" class="ey">01 / IMAGE-BASED RECOVERY PATH</text>
+<rect x="130" y="322" width="390" height="142" rx="18" class="node"/>
+<text x="325" y="366" text-anchor="middle" class="nt">Existing live EC2</text>
+<text x="325" y="400" text-anchor="middle" class="ns">Percona MySQL 5.7</text>
+<text x="325" y="431" text-anchor="middle" class="ns">Known existing server state</text>
+<rect x="608" y="322" width="380" height="142" rx="18" class="node"/>
+<text x="798" y="366" text-anchor="middle" class="nt">Create server image</text>
+<text x="798" y="400" text-anchor="middle" class="ns">Capture the existing EC2 instance</text>
+<text x="798" y="431" text-anchor="middle" class="ns">Image / AMI-based copy</text>
+<rect x="1076" y="322" width="390" height="142" rx="18" class="node"/>
+<text x="1271" y="366" text-anchor="middle" class="nt">Launch new EC2 copy</text>
+<text x="1271" y="400" text-anchor="middle" class="ns">New instance from the image</text>
+<text x="1271" y="431" text-anchor="middle" class="ns">Preserve a compatible baseline</text>
+<path d="M530 393H590" class="line"/><text x="560" y="369" text-anchor="middle" class="small">Image</text>
+<path d="M998 393H1058" class="line"/><text x="1028" y="369" text-anchor="middle" class="small">Launch</text>
+<path d="M1271 476V526" class="line"/>
+<rect x="1076" y="535" width="390" height="100" rx="16" class="step"/>
+<text x="1271" y="575" text-anchor="middle" class="st">Reconfigure the copy</text>
+<text x="1271" y="604" text-anchor="middle" class="ss">Prepare it for replication</text>
+<path d="M1060 585H988" class="line"/>
+<rect x="608" y="535" width="380" height="100" rx="16" class="step"/>
+<text x="798" y="575" text-anchor="middle" class="st">Connect copy to live server</text>
+<text x="798" y="604" text-anchor="middle" class="ss">Re-establish replication relationship</text>
+<path d="M592 585H520" class="line"/>
+<rect x="130" y="535" width="390" height="100" rx="16" class="step"/>
+<text x="325" y="575" text-anchor="middle" class="st">Validate replication</text>
+<text x="325" y="604" text-anchor="middle" class="ss">Check errors, progress and consistency</text>
+<text x="800" y="704" text-anchor="middle" class="small">The critical recovery decision: clone the existing server image rather than build a blank server and attempt a cold join.</text>
 
-  <path d="M720 477 V520" class="line"/>
-  <text x="750" y="507" class="small">Topology transition</text>
-
-  <rect x="72" y="535" width="1296" height="260" rx="20" class="panel"/>
-  <text x="108" y="580" class="eyebrow">02 / AFTER</text>
-  <text x="108" y="620" class="heading">Two-way master–master replication</text>
-  <rect x="180" y="658" width="390" height="102" rx="16" class="node"/>
-  <text x="375" y="699" text-anchor="middle" class="nodeTitle">Percona node A</text>
-  <text x="375" y="729" text-anchor="middle" class="nodeSub">Master</text>
-  <rect x="870" y="658" width="390" height="102" rx="16" class="node"/>
-  <text x="1065" y="699" text-anchor="middle" class="nodeTitle">Percona node B</text>
-  <text x="1065" y="729" text-anchor="middle" class="nodeSub">Master</text>
-  <path d="M585 682 H850" class="line"/>
-  <path d="M850 737 H585" class="line"/>
-  <text x="718" y="662" text-anchor="middle" class="small">Replication A → B</text>
-  <text x="718" y="781" text-anchor="middle" class="small">Replication B → A</text>
-
-  <rect x="72" y="825" width="1296" height="150" rx="20" class="panel"/>
-  <text x="108" y="868" class="eyebrow">03 / MIGRATION WORKFLOW MODEL</text>
-  <g>
-    <rect x="108" y="892" width="218" height="58" rx="12" class="step"/>
-    <text x="217" y="916" text-anchor="middle" class="stepTitle">Assess</text>
-    <text x="217" y="937" text-anchor="middle" class="stepText">Baseline topology</text>
-    <path d="M332 921 H360" class="mutedLine"/>
-    <rect x="370" y="892" width="218" height="58" rx="12" class="step"/>
-    <text x="479" y="916" text-anchor="middle" class="stepTitle">Prepare</text>
-    <text x="479" y="937" text-anchor="middle" class="stepText">Plan topology change</text>
-    <path d="M594 921 H622" class="mutedLine"/>
-    <rect x="632" y="892" width="218" height="58" rx="12" class="step"/>
-    <text x="741" y="916" text-anchor="middle" class="stepTitle">Configure</text>
-    <text x="741" y="937" text-anchor="middle" class="stepText">Establish both directions</text>
-    <path d="M856 921 H884" class="mutedLine"/>
-    <rect x="894" y="892" width="218" height="58" rx="12" class="step"/>
-    <text x="1003" y="916" text-anchor="middle" class="stepTitle">Verify</text>
-    <text x="1003" y="937" text-anchor="middle" class="stepText">Replication + data checks</text>
-    <path d="M1118 921 H1146" class="mutedLine"/>
-    <rect x="1156" y="892" width="176" height="58" rx="12" class="step"/>
-    <text x="1244" y="916" text-anchor="middle" class="stepTitle">Operate</text>
-    <text x="1244" y="937" text-anchor="middle" class="stepText">Monitor both nodes</text>
-  </g>
-  <text x="72" y="1008" class="small">Conceptual reconstruction from the confirmed session description. Exact historical steps, replication settings, write policy, cutover and validation results were not recovered.</text>
+<rect x="76" y="740" width="1448" height="350" rx="22" class="panel"/>
+<text x="112" y="788" class="ey">02 / REPLICATION TOPOLOGY CONTEXT</text>
+<rect x="150" y="835" width="520" height="100" rx="16" class="node"/>
+<text x="410" y="875" text-anchor="middle" class="nt">Existing live Percona server</text>
+<text x="410" y="907" text-anchor="middle" class="ns">AWS EC2 · MySQL 5.7</text>
+<rect x="930" y="835" width="520" height="100" rx="16" class="node"/>
+<text x="1190" y="875" text-anchor="middle" class="nt">New image-based EC2 copy</text>
+<text x="1190" y="907" text-anchor="middle" class="ns">Reconfigured Percona instance</text>
+<path d="M680 866H910" class="line"/>
+<path d="M910 910H680" class="dash"/>
+<text x="800" y="847" text-anchor="middle" class="small">Replication connection</text>
+<text x="800" y="956" text-anchor="middle" class="small">The recovered copy is connected to the existing live server; this is distinct from a blank-instance rebuild.</text>
+<rect x="150" y="985" width="1300" height="70" rx="14" class="step"/>
+<text x="800" y="1015" text-anchor="middle" class="st">Wider project outcome: repair the replication environment, then move from master–slave toward master–master</text>
+<text x="800" y="1040" text-anchor="middle" class="ss">Exact server settings, replication coordinates, cutover sequence and conflict controls remain to be confirmed.</text>
+<text x="76" y="1144" class="small">Historical workflow reconstructed from the user's clarification. The image → launch → reconfigure → reconnect sequence is user-confirmed; diagram labels avoid assuming undocumented AWS or MySQL settings.</text>
 </svg>
