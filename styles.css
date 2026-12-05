@@ -175,3 +175,21 @@ body{line-height:1.7}
 .site-footer{padding-top:32px}
 @media(max-width:900px){.section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.landing{min-height:auto}.portrait-wrap{height:440px}}
 @media(max-width:600px){.site-header{height:66px}.nav{top:66px}.landing{padding:58px 7vw 66px;grid-template-columns:1fr}.landing h1{font-size:clamp(49px,13vw,68px)}.portrait-wrap{height:370px;margin-top:18px}.portrait-frame{height:340px;width:260px}.portfolio-nav{padding:65px 6vw}.section-grid{grid-template-columns:1fr 1fr;gap:10px}.section-card{min-height:210px;padding:16px 13px}.section-title{font-size:17px}.section-desc{font-size:11px}.inner-hero{padding:62px 7vw 38px}.content{padding:28px 6vw 70px}.content-card{padding:21px}.metrics{grid-template-columns:1fr}.case-study{grid-column:auto}.article-card{padding:22px}.footer-top{gap:14px}}
+
+
+/* Case-study diagrams: constrain wide SVGs to the article column and mobile viewport. */
+.case-study{min-width:0;overflow:hidden}
+.workflow-figure{display:block;width:100%;max-width:100%;margin:28px 0 34px;padding:clamp(10px,2vw,22px);border:1px solid #263d53;border-radius:12px;background:#0b1522;overflow:hidden}
+.workflow-figure img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:7px}
+.workflow-figure figcaption{margin:12px 2px 0;color:#8fa3b9;font-size:12px;line-height:1.7}
+.case-study>p,.case-study>ul,.case-study>ol{max-width:100%;overflow-wrap:anywhere}
+.case-study p{line-height:1.8}
+.case-study li{line-height:1.75}
+@media(max-width:600px){
+  .case-study{padding:20px 16px}
+  .case-study h2{font-size:22px;line-height:1.35}
+  .case-study h3{margin-top:22px}
+  .workflow-figure{margin:22px 0;padding:8px;border-radius:8px}
+  .workflow-figure figcaption{font-size:11px}
+  .case-meta span{font-size:8px}
+}
