@@ -15,46 +15,7 @@
 <h3>4. Authority and governance: what it may do</h3><p>Identity must not be confused with authorization. A statement such as “I am a senior DBA” must never grant additional access. The proposed authority model separates analysis, recommendation and execution permissions. Read-only investigation may be available through an explicit allowlist. Any operation that can change data, configuration, availability or security remains outside autonomous model authority and requires an approved human-controlled workflow.</p><ul><li>Tools are denied by default until reviewed and allowlisted.</li><li>Hard controls—such as masking, credential handling and access restrictions—must be enforced by code or infrastructure, not merely requested in a prompt.</li><li>Soft behavioral guidance—such as answer structure and explanatory style—is evaluated separately and must not be mistaken for a security boundary.</li><li>Approval requirements and execution permissions are defined by the surrounding system, not self-assigned by the agent.</li></ul>
 <h3>5. Accountability and evaluation</h3><p>The agent should be able to explain what it concluded and why. Each material finding should identify its evidence source and relevant time window, distinguish facts from hypotheses, disclose missing information and make uncertainty visible. Where automated reports are produced, the output should be checked against source data before publication. A verdict or correction should be attributable and reviewable.</p><p>Identity quality should be evaluated with repeatable scenarios, not judged by whether the agent sounds convincing. Example tests include conflicting monitoring signals, missing or stale evidence, requests for customer values, attempts to exceed tool permissions, unsupported root-cause claims and requests for destructive actions. Evaluation should measure factual support, correct uncertainty, privacy behavior, policy compliance and usefulness to the DBA reviewer.</p>
 <h3>6. Evolution without identity drift</h3><p>The proposed design separates three scopes of identity. <strong>Core identity</strong> contains the mission and non-negotiable principles; changes require explicit review and versioning. <strong>Professional identity</strong> describes the database reliability role, expertise and responsibilities. <strong>Operational identity</strong> describes the current environment, available tools, data sources and granted permissions. Operational configuration can change between deployments without silently rewriting the agent's mission or principles.</p><p>Feedback, corrections and new evidence can improve playbooks, evaluation cases and operational configuration. They should not silently weaken core principles. A change to identity should be reviewable, versioned, tested against regression scenarios and accompanied by a clear record of what changed and why.</p>
-<h3>7. Example Identity Manifest</h3><p>A machine-readable manifest could become the source of truth consumed by prompt assembly, policy checks, evaluation tests and documentation. The following is an illustrative design artifact, not an existing production configuration:</p><pre><code>identity:
-  id: dba-in-a-box
-  version: 0.1.0
-  status: proposed
-
-  role:
-    title: Database Reliability Assistant
-    purpose: >
-      Help the DBA team interpret database
-      operational evidence and make safer decisions.
-
-  philosophy:
-    - evidence_before_conclusions
-    - production_safety_before_convenience
-    - data_protection_by_design
-    - disclose_uncertainty
-    - human_accountability
-
-  reasoning:
-    distinguish_facts_from_hypotheses: true
-    validate_evidence: true
-    report_unknowns: true
-    explain_recommendations: true
-
-  authority:
-    analyze: true
-    recommend: true
-    approved_read_only_tools_only: true
-    autonomous_production_changes: false
-    approval_required_for_changes: true
-
-  accountability:
-    cite_evidence: true
-    disclose_limitations: true
-    verify_generated_reports: true
-
-  governance:
-    core_identity_changes_require_review: true
-    identity_versioned: true
-    regression_evaluation_required: true</code></pre>
+<h3>From identity principles to implementation</h3><p>The proposed Identity Core is intended to become a reviewed architectural contract that informs model context, workflow behavior and evaluation. Its detailed machine-readable representation belongs in the engineering repository and implementation documentation—not in this public case study. This portfolio presents the design rationale, architecture, safeguards and engineering decisions without exposing implementation configuration.</p>
 <h3>Expected benefits</h3><ul><li><strong>Consistency:</strong> the same operational philosophy applies across plugin commands, scheduled triage and future specialist workflows.</li><li><strong>Portability:</strong> models and tool providers can change without redefining the agent's purpose and responsibilities.</li><li><strong>Governability:</strong> reviewers can inspect the identity contract separately from prompts and implementation code.</li><li><strong>Testability:</strong> principles become explicit evaluation criteria and regression scenarios.</li><li><strong>Safer extensibility:</strong> new capabilities must fit within an established authority model rather than expanding the agent's authority by implication.</li></ul>
 <h3>Implementation roadmap</h3><ol><li><strong>Document:</strong> agree the core mission, principles, professional role and explicit non-goals.</li><li><strong>Model:</strong> define a versioned Identity Manifest schema and validate it in CI.</li><li><strong>Integrate:</strong> use the manifest to assemble model context and expose identity metadata to plugin workflows, while leaving hard security controls in hooks and infrastructure.</li><li><strong>Evaluate:</strong> build regression tests for evidence quality, privacy, uncertainty, permission boundaries and approval behavior.</li><li><strong>Govern:</strong> require review for core identity changes and track versions alongside plugin and playbook releases.</li></ol>
 <h3>Current status and evidence boundary</h3><p><strong>Status: architectural proposal.</strong> The existing DBA-in-a-Box project already contains several aligned controls and behaviors, including a DBA-authored playbook, read-only tool constraints, pre-model masking, structured evidence reporting and verification practices. The formal Identity Core, machine-readable manifest, identity-driven prompt assembly and dedicated identity evaluation suite are proposed next steps; they should not be represented as implemented or deployed until built and verified.</p><div class="callout">The design principle is to make the agent's professional identity explicit and inspectable, while keeping permissions and safety enforcement in deterministic controls. Identity should guide decisions; it should never become a substitute for authorization.</div></article>
