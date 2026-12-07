@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
-<title id="title">Percona MySQL 5.7 replication recovery using an EC2 image-based server copy</title>
-<desc id="desc">The existing live Percona server on AWS EC2 is imaged. A new EC2 instance is launched from that image, reconfigured, and connected back to the existing live server to restore a compatible replication relationship. This is followed by replication validation and the wider master-slave to master-master topology work.</desc>
+<title id="title">Percona MySQL 5.7 replication recovery using an EC2 AMI-based server copy</title>
+<desc id="desc">An AMI is created of the live Percona server on AWS EC2 and a new instance is launched from it. The copy gets a new server_id and server_uuid with GTID and binary logging enabled, is attached read-only as a GTID auto-positioned replica, and is validated. Reverse replication then makes the pair master-master, with auto-increment offsets and a single active writer; the original server remains the rollback path.</desc>
 <defs>
  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1422"/><stop offset="1" stop-color="#172b40"/></linearGradient>
  <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c3852"/><stop offset="1" stop-color="#14283e"/></linearGradient>
@@ -23,7 +23,7 @@
 <rect width="1600" height="1200" rx="26" fill="url(#bg)"/>
 <text x="76" y="78" class="ey">AWS EC2 · PERCONA SERVER 5.7 · REPLICATION RECOVERY</text>
 <text x="76" y="137" class="h">Recover by cloning the known server state</text>
-<text x="76" y="177" class="sub">Image the existing EC2 host → launch a copy → reconfigure → reconnect to the live server</text>
+<text x="76" y="177" class="sub">AMI of the live host → launch a copy → new identity + GTID → read-only replica → master–master</text>
 
 <rect x="76" y="220" width="1448" height="450" rx="22" class="panel"/>
 <text x="112" y="267" class="ey">01 / IMAGE-BASED RECOVERY PATH</text>
@@ -34,41 +34,41 @@
 <rect x="608" y="322" width="380" height="142" rx="18" class="node"/>
 <text x="798" y="366" text-anchor="middle" class="nt">Create server image</text>
 <text x="798" y="400" text-anchor="middle" class="ns">Capture the existing EC2 instance</text>
-<text x="798" y="431" text-anchor="middle" class="ns">Image / AMI-based copy</text>
+<text x="798" y="431" text-anchor="middle" class="ns">Amazon Machine Image (AMI)</text>
 <rect x="1076" y="322" width="390" height="142" rx="18" class="node"/>
 <text x="1271" y="366" text-anchor="middle" class="nt">Launch new EC2 copy</text>
 <text x="1271" y="400" text-anchor="middle" class="ns">New instance from the image</text>
-<text x="1271" y="431" text-anchor="middle" class="ns">Preserve a compatible baseline</text>
+<text x="1271" y="431" text-anchor="middle" class="ns">Same data + GTID history</text>
 <path d="M530 393H590" class="line"/><text x="560" y="369" text-anchor="middle" class="small">Image</text>
 <path d="M998 393H1058" class="line"/><text x="1028" y="369" text-anchor="middle" class="small">Launch</text>
 <path d="M1271 476V526" class="line"/>
 <rect x="1076" y="535" width="390" height="100" rx="16" class="step"/>
 <text x="1271" y="575" text-anchor="middle" class="st">Reconfigure the copy</text>
-<text x="1271" y="604" text-anchor="middle" class="ss">Prepare it for replication</text>
+<text x="1271" y="604" text-anchor="middle" class="ss">New server_id + server_uuid · GTID · read_only</text>
 <path d="M1060 585H988" class="line"/>
 <rect x="608" y="535" width="380" height="100" rx="16" class="step"/>
-<text x="798" y="575" text-anchor="middle" class="st">Connect copy to live server</text>
-<text x="798" y="604" text-anchor="middle" class="ss">Re-establish replication relationship</text>
+<text x="798" y="575" text-anchor="middle" class="st">Attach as GTID replica</text>
+<text x="798" y="604" text-anchor="middle" class="ss">RESET SLAVE ALL · MASTER_AUTO_POSITION=1</text>
 <path d="M592 585H520" class="line"/>
 <rect x="130" y="535" width="390" height="100" rx="16" class="step"/>
 <text x="325" y="575" text-anchor="middle" class="st">Validate replication</text>
-<text x="325" y="604" text-anchor="middle" class="ss">Check errors, progress and consistency</text>
+<text x="325" y="604" text-anchor="middle" class="ss">Both threads running · no error · lag to zero</text>
 <text x="800" y="704" text-anchor="middle" class="small">The critical recovery decision: clone the existing server image rather than build a blank server and attempt a cold join.</text>
 
 <rect x="76" y="740" width="1448" height="350" rx="22" class="panel"/>
-<text x="112" y="788" class="ey">02 / REPLICATION TOPOLOGY CONTEXT</text>
+<text x="112" y="788" class="ey">02 / FINAL TOPOLOGY · MASTER–MASTER, SINGLE WRITER</text>
 <rect x="150" y="835" width="520" height="100" rx="16" class="node"/>
-<text x="410" y="875" text-anchor="middle" class="nt">Existing live Percona server</text>
-<text x="410" y="907" text-anchor="middle" class="ns">AWS EC2 · MySQL 5.7</text>
+<text x="410" y="875" text-anchor="middle" class="nt">Original Percona server</text>
+<text x="410" y="907" text-anchor="middle" class="ns">Active writer · auto_increment_offset=1</text>
 <rect x="930" y="835" width="520" height="100" rx="16" class="node"/>
-<text x="1190" y="875" text-anchor="middle" class="nt">New image-based EC2 copy</text>
-<text x="1190" y="907" text-anchor="middle" class="ns">Reconfigured Percona instance</text>
+<text x="1190" y="875" text-anchor="middle" class="nt">AMI-based EC2 copy</text>
+<text x="1190" y="907" text-anchor="middle" class="ns">Standby master · auto_increment_offset=2</text>
 <path d="M680 866H910" class="line"/>
 <path d="M910 910H680" class="dash"/>
-<text x="800" y="847" text-anchor="middle" class="small">Replication connection</text>
-<text x="800" y="956" text-anchor="middle" class="small">The recovered copy is connected to the existing live server; this is distinct from a blank-instance rebuild.</text>
+<text x="800" y="847" text-anchor="middle" class="small">GTID replication (both directions)</text>
+<text x="800" y="956" text-anchor="middle" class="small">auto_increment_increment=2 on both nodes · application writes to one node at a time</text>
 <rect x="150" y="985" width="1300" height="70" rx="14" class="step"/>
-<text x="800" y="1015" text-anchor="middle" class="st">Wider project outcome: repair the replication environment, then move from master–slave toward master–master</text>
-<text x="800" y="1040" text-anchor="middle" class="ss">Exact server settings, replication coordinates, cutover sequence and conflict controls remain to be confirmed.</text>
-<text x="76" y="1144" class="small">Historical workflow reconstructed from the user's clarification. The image → launch → reconfigure → reconnect sequence is user-confirmed; diagram labels avoid assuming undocumented AWS or MySQL settings.</text>
+<text x="800" y="1015" text-anchor="middle" class="st">Cutover: replica catches up → reverse replication added → master–master</text>
+<text x="800" y="1040" text-anchor="middle" class="ss">Rollback: until validation, discard the copy and stay on the original; after, point the application back at either node</text>
+<text x="76" y="1144" class="small">Errors seen before recovery: 1236 (binary logs purged on the source) and 1032 / 1062 (row drift on the replica).</text>
 </svg>

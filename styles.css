@@ -225,4 +225,4 @@ body{line-height:1.7}
  .identity-result strong{font-size:13px}
  .identity-result span{font-size:10px}
  .identity-arrow{font-size:20px;padding-left:7px}
-}
+}.case-study code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;padding:.08em .34em;border-radius:5px;background:rgba(112,223,202,.1);color:inherit;overflow-wrap:anywhere}

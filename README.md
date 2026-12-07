@@ -22,10 +22,9 @@ The site is based on a private career evidence review. It deliberately generaliz
 ## Technology
 
 - HTML5, CSS and vanilla JavaScript
-- GitHub Pages deployment through GitHub Actions
+- Static hosting, deployed by a CI workflow on push to `main`
 
 ## Contact
 
 - Email: jamil.into@gmail.com
 - Phone: +63 963 805 6559
-- GitHub: https://github.com/jamilinto1197-ai
