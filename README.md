@@ -17,7 +17,7 @@ https://jamilinto1197-ai.github.io/Portfolio/
 
 Every page carries a meta description, Open Graph tags (preview image `assets/profile-optimized.jpg`) and the favicon `assets/favicon.svg`.
 
-The résumé links on the home and contact pages point to `assets/Jamil-Into-Resume.pdf`, built from `src/resume.html` (one A4 page, content taken from the site; no phone number). The source page is deployed with the site but not linked, and carries `noindex`. After editing it, rebuild the PDF in PowerShell:
+The résumé links on the home and contact pages point to `assets/Jamil-Into-Resume.pdf`, built from `src/resume.html` (one A4 page, content taken from the site; no phone number). The `src/` folder is not published: the Pages workflow stages the site into `_site/` without it (the page also carries `noindex`). After editing it, rebuild the PDF in PowerShell:
 
 ```powershell
 & 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD\assets\Jamil-Into-Resume.pdf" "file:///$($PWD -replace '\\','/')/src/resume.html"
@@ -30,7 +30,7 @@ The site is based on a private career evidence review. It deliberately generaliz
 ## Technology
 
 - HTML5, CSS and vanilla JavaScript
-- Static hosting, deployed by a CI workflow on push to `main`
+- Static hosting on GitHub Pages, deployed by `.github/workflows/pages.yml` on push to `main` (everything except `src/`)
 
 ## Contact
 
