@@ -13,7 +13,11 @@ https://jamilinto1197-ai.github.io/Portfolio/
 - Case studies — problem statements, constraints, design choices, evidence and status.
 - Experience — professional history and education.
 - Insights — practical writing about AI-assisted DBA work and team knowledge sharing.
-- Contact — professional contact details.
+- Contact — professional contact details, availability and résumé download.
+
+Every page carries a meta description, Open Graph tags (preview image `assets/profile-optimized.jpg`) and the favicon `assets/favicon.svg`.
+
+The résumé links on the home and contact pages point to `assets/Jamil-Into-Resume.pdf`; that file must be added before the links work.
 
 ## Publication principles
 
@@ -28,3 +32,4 @@ The site is based on a private career evidence review. It deliberately generaliz
 
 - Email: jamil.into@gmail.com
 - Phone: +63 963 805 6559
+- LinkedIn: https://www.linkedin.com/in/jamilinto/
