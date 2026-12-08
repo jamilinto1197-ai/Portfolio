@@ -17,7 +17,11 @@ https://jamilinto1197-ai.github.io/Portfolio/
 
 Every page carries a meta description, Open Graph tags (preview image `assets/profile-optimized.jpg`) and the favicon `assets/favicon.svg`.
 
-The résumé links on the home and contact pages point to `assets/Jamil-Into-Resume.pdf`; that file must be added before the links work.
+The résumé links on the home and contact pages point to `assets/Jamil-Into-Resume.pdf`, built from `src/resume.html` (one A4 page, content taken from the site; no phone number). The source page is deployed with the site but not linked, and carries `noindex`. After editing it, rebuild the PDF in PowerShell:
+
+```powershell
+& 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD\assets\Jamil-Into-Resume.pdf" "file:///$($PWD -replace '\\','/')/src/resume.html"
+```
 
 ## Publication principles
 
