@@ -6,9 +6,9 @@
 <title>Jamil Into | Résumé</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@page { size: A4; margin: 13mm 14mm; }
+@page { size: A4; margin: 11mm 13mm; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Manrope, Arial, sans-serif; font-size: 9.4pt; line-height: 1.42; color: #18222f; }
+body { margin: 0; font-family: Manrope, Arial, sans-serif; font-size: 9pt; line-height: 1.36; color: #18222f; }
 a { color: inherit; text-decoration: none; }
 header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #2a7f8f; padding-bottom: 7px; margin-bottom: 9px; }
 h1 { margin: 0; font-size: 21pt; font-weight: 800; letter-spacing: -.01em; }
@@ -43,17 +43,20 @@ li { margin: 0 0 2px; }
 </header>
 
 <h2>Summary</h2>
-<p>Database Administrator with a Linux and systems-administration foundation, working across database operations, cloud database platforms, infrastructure automation and AI-assisted engineering. Focused on making complex systems safer to operate, easier to understand and more repeatable to deliver.</p>
+<p>Database Administrator with a Linux, systems-administration and SRE foundation, working across database operations, cloud database platforms, infrastructure automation and AI-assisted engineering. Focused on making complex systems safer to operate, easier to understand and more repeatable to deliver.</p>
 
 <h2>Experience</h2>
 <div class="role"><strong>Database Administrator I</strong><span class="when">AUG 2024 – PRESENT</span></div>
 <p class="org">Zywave · Philippines / Remote</p>
 <ul>
-  <li>Support and administer relational database environments, including SQL Server and open-source database platforms.</li>
-  <li>Contribute to AWS Aurora PostgreSQL platform engineering using reusable Terraform modules, proxy-based access patterns and managed credential rotation.</li>
-  <li>Develop database automation and deployment workflows using GitLab CI/CD, Octopus Deploy, PowerShell, Bash and SQL.</li>
-  <li>Build and test AI-assisted DBA tooling with read-only evidence gathering, masking boundaries and human-led operational decisions.</li>
-  <li>Improve operational documentation, runbooks, release controls and repeatable engineering processes.</li>
+  <li>Administer SQL Server and open-source databases; respond to incidents (Availability Group failover recovery, blocking, memory and integrity errors, job failures) with root cause analysis.</li>
+  <li>Operate Redgate Monitor: upgrades, alert tuning, automated maintenance-window suppression and monthly health reports; maintain backup and integrity-check operations.</li>
+  <li>Manage SQL Server access and login policy and build cross-server permission audit reporting; built a DBA-approved SQL change submission workflow with validation and timeouts.</li>
+  <li>Performed an in-place SQL Server 2016 to 2025 upgrade and consolidated tooling, repositories and services.</li>
+  <li>Contribute to Aurora PostgreSQL platform engineering: versioned Terraform modules, consumer template, proxy access, IAM authentication and managed credential rotation.</li>
+  <li>Automate with GitLab CI/CD, Octopus Deploy, Terraform, PowerShell, Bash and SQL: approval-gated runbooks, state repair and CI governance; remediate code-scan findings, harden ACLs and run credential scans with secret rotation.</li>
+  <li>Build AI-assisted DBA tooling with read-only evidence, masking and human-led decisions, plus guardrail hooks and model routing that roughly halved AI cost per call.</li>
+  <li>Write runbooks, guides and release controls, including a coaching guide for new DBAs and knowledge-sharing sessions.</li>
 </ul>
 <div class="role"><strong>Linux / Systems Administrator</strong><span class="when">FEB 2023 – JUL 2024</span></div>
 <p class="org">Fligno Software · SRE Team · Cagayan de Oro, Philippines</p>
@@ -67,18 +70,16 @@ li { margin: 0 0 2px; }
 <h2>Selected projects</h2>
 <ul class="projects">
   <li><strong>DBA alert triage assistant (testing).</strong> Read-only assistant and scheduled triage workflow that interpret monitoring evidence through a DBA-authored playbook. The model never connects to database servers; data values are masked before it reads results.</li>
-  <li><strong>Identity Core for the triage agent (partly implemented).</strong> Explicit mission, principles, reasoning method and authority boundaries for the agent, independent of the underlying model, with unit tests that keep them in place.</li>
   <li><strong>Aurora PostgreSQL golden path.</strong> Reusable Terraform modules and a starter template for Aurora clusters, proxy access, role-based provisioning, managed credential rotation, alarms and safe teardown.</li>
   <li><strong>AI development guardrails.</strong> Python hooks and a packaged team plugin enforcing server-access, secret-handling, result-masking and workflow checks, with automated tests.</li>
-  <li><strong>Infrastructure and runbook automation.</strong> Version-controlled deployment-platform configuration, reusable runbooks and approval-gated destructive operations.</li>
 </ul>
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Databases</b>SQL Server, PostgreSQL, Aurora PostgreSQL, MySQL, MariaDB, Percona</p>
-  <p><b>Cloud &amp; infrastructure</b>AWS, Terraform, Linux</p>
+  <p><b>Databases</b>SQL Server (Availability Groups), PostgreSQL, Aurora PostgreSQL, MySQL, MariaDB, Percona</p>
+  <p><b>Cloud &amp; infrastructure</b>AWS (EC2, ECS, RDS, Aurora, IAM, Route 53, VPC, ALB), Terraform, Linux</p>
   <p><b>Delivery &amp; automation</b>GitLab CI/CD, Octopus Deploy, Git, PowerShell, Bash, Python, SQL</p>
-  <p><b>Practice areas</b>Database administration, backup and recovery, replication, incident investigation, runbook automation, AI workflow guardrails</p>
+  <p><b>Practice areas</b>Database administration, high availability, backup and recovery, replication, monitoring and alerting, incident response and RCA, access governance, change control, security hardening, runbook automation, AI workflow guardrails</p>
 </div>
 
 <div class="two">
